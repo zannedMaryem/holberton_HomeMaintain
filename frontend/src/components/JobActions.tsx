@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  CalendarDays,
-  CheckCircle2,
-  Clock3,
-  Star,
-} from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Star } from "lucide-react";
 import {
   apiRequest,
   getTunisiaToday,
@@ -156,7 +151,11 @@ export default function JobActions({
         <div className="job-action-heading">
           <CalendarDays size={18} />
           <div>
-            <strong>{job.scheduledDate ? "Scheduled intervention" : "Plan the intervention"}</strong>
+            <strong>
+              {job.scheduledDate
+                ? "Scheduled intervention"
+                : "Plan the intervention"}
+            </strong>
             <span>
               {job.scheduledDate && job.scheduledSlot
                 ? `${formatScheduledDate(job.scheduledDate)} · ${job.scheduledSlot === "morning" ? "8:00 AM–12:00 PM" : "1:00 PM–5:00 PM"}`
@@ -164,19 +163,21 @@ export default function JobActions({
             </span>
           </div>
         </div>
-        {role === "homeowner" && job.scheduledDate && job.assignedTechnician && (
-          <div className="scheduled-technician">
-            <TechnicianAvatar
-              name={job.assignedTechnician.displayName}
-              photoDataUrl={job.assignedTechnician.photoDataUrl}
-              className="scheduled-technician-avatar"
-            />
-            <span>
-              <small>YOUR TECHNICIAN</small>
-              <strong>{job.assignedTechnician.displayName}</strong>
-            </span>
-          </div>
-        )}
+        {role === "homeowner" &&
+          job.scheduledDate &&
+          job.assignedTechnician && (
+            <div className="scheduled-technician">
+              <TechnicianAvatar
+                name={job.assignedTechnician.displayName}
+                photoDataUrl={job.assignedTechnician.photoDataUrl}
+                className="scheduled-technician-avatar"
+              />
+              <span>
+                <small>YOUR TECHNICIAN</small>
+                <strong>{job.assignedTechnician.displayName}</strong>
+              </span>
+            </div>
+          )}
         <div className="schedule-controls">
           <label>
             Date
@@ -190,44 +191,52 @@ export default function JobActions({
               }}
             />
           </label>
-          <div className="slot-options" role="group" aria-label="Available time slots">
+          <div
+            className="slot-options"
+            role="group"
+            aria-label="Available time slots">
             {slots.length > 0 ? (
               slots.map((slot) => (
                 <button
                   type="button"
                   className={`slot-option ${selectedSlot === slot.id ? "is-selected" : ""}`}
                   key={slot.id}
-                  onClick={() => setSelectedSlot(slot.id)}
-                >
+                  onClick={() => setSelectedSlot(slot.id)}>
                   <Clock3 size={16} />
                   {slot.label}
                 </button>
               ))
             ) : (
               <span className="empty-slots">
-                {error ? "Availability could not be loaded." : "No available slots for this date."}
+                {error
+                  ? "Availability could not be loaded."
+                  : "No available slots for this date."}
               </span>
             )}
           </div>
         </div>
         <div className="job-action-footer">
-          <span className="form-hint">Times are shown in Tunisia local time.</span>
+          <span className="form-hint">
+            Times are shown in Tunisia local time.
+          </span>
           <div className="scheduled-action-buttons">
             <button
               className="button button-primary button-small"
               type="button"
               onClick={schedule}
-              disabled={busy || !selectedSlot}
-            >
-              {busy ? "Saving…" : job.scheduledDate ? "Reschedule" : "Reserve time"}
+              disabled={busy || !selectedSlot}>
+              {busy
+                ? "Saving…"
+                : job.scheduledDate
+                  ? "Reschedule"
+                  : "Reserve time"}
             </button>
             {role === "homeowner" && onCancel && (
               <button
                 className="button button-outline button-small"
                 type="button"
                 onClick={onCancel}
-                disabled={busy}
-              >
+                disabled={busy}>
                 Cancel
               </button>
             )}
@@ -240,14 +249,17 @@ export default function JobActions({
               className="button button-outline button-small"
               type="button"
               onClick={complete}
-              disabled={busy}
-            >
+              disabled={busy}>
               <CheckCircle2 size={16} /> Mark complete
             </button>
           </div>
         )}
         {feedback && <p className="feedback feedback-success">{feedback}</p>}
-        {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+        {error && (
+          <p className="feedback feedback-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     );
   }
@@ -262,7 +274,6 @@ export default function JobActions({
       timeZone: "UTC",
     }).format(date);
   }
-
 
   if (job.status === "completed") {
     const alreadyRated =
@@ -295,8 +306,7 @@ export default function JobActions({
               Your rating
               <select
                 value={score}
-                onChange={(event) => setScore(Number(event.target.value))}
-              >
+                onChange={(event) => setScore(Number(event.target.value))}>
                 {[5, 4, 3, 2, 1].map((value) => (
                   <option value={value} key={value}>
                     {value} {value === 1 ? "star" : "stars"}
@@ -308,14 +318,17 @@ export default function JobActions({
               className="button button-primary button-small"
               type="button"
               onClick={rate}
-              disabled={busy}
-            >
+              disabled={busy}>
               {busy ? "Saving…" : "Submit rating"}
             </button>
           </div>
         )}
         {feedback && <p className="feedback feedback-success">{feedback}</p>}
-        {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+        {error && (
+          <p className="feedback feedback-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     );
   }

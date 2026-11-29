@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   CalendarCheck,
   CalendarDays,
@@ -96,7 +102,7 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
       setSelectedId((current) =>
         equipmentResponse.data.some((item) => item.id === current)
           ? current
-          : equipmentResponse.data[0]?.id ?? "",
+          : (equipmentResponse.data[0]?.id ?? ""),
       );
     } catch (requestError) {
       setError(
@@ -150,9 +156,8 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
 
     let active = true;
     setAvailabilityLoading(true);
-    const from = weekDates[0] < getTunisiaToday()
-      ? getTunisiaToday()
-      : weekDates[0];
+    const from =
+      weekDates[0] < getTunisiaToday() ? getTunisiaToday() : weekDates[0];
     const to = weekDates[weekDates.length - 1];
     const bookingQuery = reschedulingBookingId
       ? `&bookingId=${encodeURIComponent(reschedulingBookingId)}`
@@ -234,7 +239,9 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
       setSelectedId(response.data.id);
       await loadData();
       closeForm();
-      setNotice(editingId ? "Equipment details updated." : "Equipment listed for rent.");
+      setNotice(
+        editingId ? "Equipment details updated." : "Equipment listed for rent.",
+      );
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -294,7 +301,8 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
   const toggleDate = (date: string) => {
     if (date < getTunisiaToday() || unavailableDates.has(date)) return;
     setSelectedDates((current) => {
-      if (current.includes(date)) return current.filter((value) => value !== date);
+      if (current.includes(date))
+        return current.filter((value) => value !== date);
       if (current.length >= 14) return current;
       return [...current, date].sort();
     });
@@ -386,28 +394,40 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
         <button
           className="button button-primary button-small"
           type="button"
-          onClick={startCreate}
-        >
+          onClick={startCreate}>
           <Plus size={16} /> List equipment
         </button>
       </div>
 
-      {notice && <p className="feedback feedback-success" role="status">{notice}</p>}
-      {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+      {notice && (
+        <p className="feedback feedback-success" role="status">
+          {notice}
+        </p>
+      )}
+      {error && (
+        <p className="feedback feedback-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {showForm && (
         <form className="rental-listing-form" onSubmit={submitEquipment}>
           <div className="rental-form-heading">
             <div>
-              <span className="eyebrow">{editingId ? "EDIT LISTING" : "NEW LISTING"}</span>
-              <h3>{editingId ? "Update equipment details" : "List equipment for rent"}</h3>
+              <span className="eyebrow">
+                {editingId ? "EDIT LISTING" : "NEW LISTING"}
+              </span>
+              <h3>
+                {editingId
+                  ? "Update equipment details"
+                  : "List equipment for rent"}
+              </h3>
             </div>
             <button
               className="icon-button"
               type="button"
               aria-label="Close equipment form"
-              onClick={closeForm}
-            >
+              onClick={closeForm}>
               <X size={18} />
             </button>
           </div>
@@ -420,7 +440,10 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                 maxLength={100}
                 value={form.name}
                 onChange={(event) =>
-                  setForm((current) => ({ ...current, name: event.target.value }))
+                  setForm((current) => ({
+                    ...current,
+                    name: event.target.value,
+                  }))
                 }
                 placeholder="e.g. Cordless drill"
               />
@@ -431,18 +454,24 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                 required
                 value={form.category}
                 onChange={(event) =>
-                  setForm((current) => ({ ...current, category: event.target.value }))
-                }
-              >
+                  setForm((current) => ({
+                    ...current,
+                    category: event.target.value,
+                  }))
+                }>
                 <option value="">Select a category</option>
                 {form.category &&
                   !RENTAL_EQUIPMENT_CATEGORIES.includes(
                     form.category as (typeof RENTAL_EQUIPMENT_CATEGORIES)[number],
                   ) && (
-                    <option value={form.category}>{form.category} (existing category)</option>
+                    <option value={form.category}>
+                      {form.category} (existing category)
+                    </option>
                   )}
                 {RENTAL_EQUIPMENT_CATEGORIES.map((category) => (
-                  <option value={category} key={category}>{category}</option>
+                  <option value={category} key={category}>
+                    {category}
+                  </option>
                 ))}
               </select>
             </label>
@@ -470,12 +499,16 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                 required
                 value={form.location}
                 onChange={(event) =>
-                  setForm((current) => ({ ...current, location: event.target.value }))
-                }
-              >
+                  setForm((current) => ({
+                    ...current,
+                    location: event.target.value,
+                  }))
+                }>
                 <option value="">Select a governorate</option>
                 {governorates.map(({ id, name }) => (
-                  <option value={id} key={id}>{name}</option>
+                  <option value={id} key={id}>
+                    {name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -497,9 +530,17 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
             </label>
           </div>
           <div className="rental-form-actions">
-            <span className="form-hint">Rates are charged per selected calendar day in Tunisian dinars.</span>
-            <button className="button button-primary button-small" disabled={saving}>
-              {saving ? "Saving…" : editingId ? "Save changes" : "Publish listing"}
+            <span className="form-hint">
+              Rates are charged per selected calendar day in Tunisian dinars.
+            </span>
+            <button
+              className="button button-primary button-small"
+              disabled={saving}>
+              {saving
+                ? "Saving…"
+                : editingId
+                  ? "Save changes"
+                  : "Publish listing"}
             </button>
           </div>
         </form>
@@ -508,7 +549,11 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
       <div className="rental-catalog-toolbar">
         <div className="rental-result-count">
           <PackageOpen size={17} />
-          <span>{loading ? "Loading equipment…" : `${visibleEquipment.length} listings`}</span>
+          <span>
+            {loading
+              ? "Loading equipment…"
+              : `${visibleEquipment.length} listings`}
+          </span>
         </div>
         <label className="search-field rental-search">
           <Search size={17} />
@@ -524,11 +569,12 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
           <select
             value={locationFilter}
             onChange={(event) => setLocationFilter(event.target.value)}
-            aria-label="Filter by governorate"
-          >
+            aria-label="Filter by governorate">
             <option value="all">All governorates</option>
             {governorates.map(({ id, name }) => (
-              <option value={id} key={id}>{name}</option>
+              <option value={id} key={id}>
+                {name}
+              </option>
             ))}
           </select>
         </label>
@@ -540,17 +586,20 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
             <div className="empty-workspace">Loading available equipment…</div>
           ) : visibleEquipment.length === 0 ? (
             <div className="empty-workspace">
-              <span className="empty-icon"><Search size={22} /></span>
+              <span className="empty-icon">
+                <Search size={22} />
+              </span>
               <strong>No equipment found</strong>
-              <span>Try a different search or governorate, or publish a listing.</span>
+              <span>
+                Try a different search or governorate, or publish a listing.
+              </span>
             </div>
           ) : (
             <div className="equipment-grid">
               {visibleEquipment.map((item, index) => (
                 <article
                   className={`equipment-card ${selectedId === item.id ? "is-selected" : ""}`}
-                  key={item.id}
-                >
+                  key={item.id}>
                   <button
                     className={`equipment-art equipment-art-${index % 4}`}
                     type="button"
@@ -559,12 +608,13 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                       setSelectedId(item.id);
                       setSelectedDates([]);
                       setReschedulingBookingId("");
-                    }}
-                  >
+                    }}>
                     <span className="equipment-art-circle">
                       <Wrench size={34} strokeWidth={1.5} />
                     </span>
-                    <span className="equipment-image-label">{item.category}</span>
+                    <span className="equipment-image-label">
+                      {item.category}
+                    </span>
                   </button>
                   <div className="equipment-card-content">
                     <span className="equipment-category">{item.category}</span>
@@ -572,10 +622,15 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                     <p>{item.description}</p>
                     <div className="equipment-card-meta">
                       <strong>{formatTnd(item.dailyPriceTnd)} / day</strong>
-                      <span className="availability-preview">{governorateName(item.location)}</span>
+                      <span className="availability-preview">
+                        {governorateName(item.location)}
+                      </span>
                     </div>
-                    <div className="equipment-owner">Listed by {item.ownerName}</div>
-                    <div className={`rental-card-actions ${isOwner(item) ? "rental-card-actions-owner" : ""}`}>
+                    <div className="equipment-owner">
+                      Listed by {item.ownerName}
+                    </div>
+                    <div
+                      className={`rental-card-actions ${isOwner(item) ? "rental-card-actions-owner" : ""}`}>
                       {!isOwner(item) && (
                         <button
                           className="equipment-view-link"
@@ -584,8 +639,7 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                             setSelectedId(item.id);
                             setSelectedDates([]);
                             setReschedulingBookingId("");
-                          }}
-                        >
+                          }}>
                           Check availability <span>→</span>
                         </button>
                       )}
@@ -595,15 +649,13 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                             className="icon-button"
                             type="button"
                             aria-label={`Edit ${item.name}`}
-                            onClick={() => startEdit(item)}
-                          >
+                            onClick={() => startEdit(item)}>
                             <Pencil size={15} />
                           </button>
                           <button
                             className="rental-availability-toggle"
                             type="button"
-                            onClick={() => void setListingActive(item, false)}
-                          >
+                            onClick={() => void setListingActive(item, false)}>
                             Mark unavailable
                           </button>
                         </span>
@@ -623,15 +675,24 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
               {reschedulingBookingId && (
                 <div className="rental-reschedule-banner" role="status">
                   <span>Rescheduling booking — select replacement dates.</span>
-                  <button type="button" onClick={cancelReschedule}>Stop</button>
+                  <button type="button" onClick={cancelReschedule}>
+                    Stop
+                  </button>
                 </div>
               )}
-              <div className="rental-detail-art"><Wrench size={48} strokeWidth={1.35} /></div>
-              <span className="equipment-category">{selectedEquipment.category}</span>
+              <div className="rental-detail-art">
+                <Wrench size={48} strokeWidth={1.35} />
+              </div>
+              <span className="equipment-category">
+                {selectedEquipment.category}
+              </span>
               <h3>{selectedEquipment.name}</h3>
-              <p className="rental-detail-description">{selectedEquipment.description}</p>
+              <p className="rental-detail-description">
+                {selectedEquipment.description}
+              </p>
               <p className="rental-detail-location">
-                <MapPin size={15} /> {governorateName(selectedEquipment.location)}
+                <MapPin size={15} />{" "}
+                {governorateName(selectedEquipment.location)}
               </p>
               <div className="rental-calendar">
                 <div className="rental-calendar-heading">
@@ -640,8 +701,7 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                     type="button"
                     aria-label="Previous week"
                     disabled={weekStart <= currentWeek}
-                    onClick={() => setWeekStart(addDays(weekStart, -7))}
-                  >
+                    onClick={() => setWeekStart(addDays(weekStart, -7))}>
                     <ChevronLeft size={17} />
                   </button>
                   <strong>{formatWeekLabel(weekDates)}</strong>
@@ -650,8 +710,7 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                     type="button"
                     aria-label="Next week"
                     disabled={weekStart >= maxWeek}
-                    onClick={() => setWeekStart(addDays(weekStart, 7))}
-                  >
+                    onClick={() => setWeekStart(addDays(weekStart, 7))}>
                     <ChevronRight size={17} />
                   </button>
                 </div>
@@ -667,8 +726,12 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                           "rental-day",
                           isSelected ? "is-selected" : "",
                           isBooked ? "is-booked" : "",
-                          !isAvailable && !isBooked && !isPast ? "is-pending" : "",
-                        ].filter(Boolean).join(" ")}
+                          !isAvailable && !isBooked && !isPast
+                            ? "is-pending"
+                            : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" ")}
                         type="button"
                         key={date}
                         disabled={
@@ -679,12 +742,17 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                           isOwner(selectedEquipment)
                         }
                         aria-pressed={isSelected}
-                        onClick={() => toggleDate(date)}
-                      >
+                        onClick={() => toggleDate(date)}>
                         <span>{formatWeekday(date)}</span>
                         <strong>{formatDayNumber(date)}</strong>
                         <small>
-                          {isPast ? "Past" : isBooked ? "Reserved" : isSelected ? "Selected" : "Available"}
+                          {isPast
+                            ? "Past"
+                            : isBooked
+                              ? "Reserved"
+                              : isSelected
+                                ? "Selected"
+                                : "Available"}
                         </small>
                       </button>
                     );
@@ -702,12 +770,14 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
               </div>
               <div className="rental-estimate">
                 <span>
-                  {selectedDates.length} selected {selectedDates.length === 1 ? "day" : "days"}
+                  {selectedDates.length} selected{" "}
+                  {selectedDates.length === 1 ? "day" : "days"}
                   <small>
                     {formatTnd(
                       reschedulingBooking?.dailyPriceTnd ??
                         selectedEquipment.dailyPriceTnd,
-                    )} per day
+                    )}{" "}
+                    per day
                   </small>
                 </span>
                 <strong>{formatTnd(selectedTotal)}</strong>
@@ -721,8 +791,7 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                   selectedDates.length === 0 ||
                   isOwner(selectedEquipment)
                 }
-                onClick={() => void submitBooking()}
-              >
+                onClick={() => void submitBooking()}>
                 <CalendarCheck size={16} />
                 {booking
                   ? reschedulingBookingId
@@ -736,20 +805,25 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                 <button
                   className="button button-outline button-wide"
                   type="button"
-                  onClick={cancelReschedule}
-                >
+                  onClick={cancelReschedule}>
                   Stop rescheduling
                 </button>
               )}
               <p className="rental-reservation-note">
-                Dates are reserved immediately. No payment is collected in the app; arrange hand-to-hand payment and pickup directly with the equipment owner.
+                Dates are reserved immediately. No payment is collected in the
+                app; arrange hand-to-hand payment and pickup directly with the
+                equipment owner.
               </p>
             </>
           ) : (
             <div className="empty-workspace rental-select-empty">
-              <span className="empty-icon"><CalendarDays size={21} /></span>
+              <span className="empty-icon">
+                <CalendarDays size={21} />
+              </span>
               <strong>Select equipment to view availability</strong>
-              <span>Choose an item from the listings to reserve available days.</span>
+              <span>
+                Choose an item from the listings to reserve available days.
+              </span>
             </div>
           )}
         </aside>
@@ -764,9 +838,13 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
         </div>
         <div className="my-rentals-grid">
           <div className="my-rentals-card">
-            <h3><CalendarCheck size={17} /> Reserved equipment</h3>
+            <h3>
+              <CalendarCheck size={17} /> Reserved equipment
+            </h3>
             {myRentals.bookings.length === 0 ? (
-              <p className="my-rentals-empty">Your confirmed equipment rentals will appear here.</p>
+              <p className="my-rentals-empty">
+                Your confirmed equipment rentals will appear here.
+              </p>
             ) : (
               <div className="my-rental-list">
                 {myRentals.bookings.map((item) => (
@@ -774,10 +852,14 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                     <div className="my-rental-row-details">
                       <strong>{item.equipment.name}</strong>
                       <span>
-                        {formatDateList(item.dates)} · {formatTnd(item.totalPriceTnd)}
+                        {formatDateList(item.dates)} ·{" "}
+                        {formatTnd(item.totalPriceTnd)}
                       </span>
-                      <small className={`rental-booking-status is-${item.status}`}>
-                        {item.status === "cancelled" ? "Cancelled" : "Confirmed"}
+                      <small
+                        className={`rental-booking-status is-${item.status}`}>
+                        {item.status === "cancelled"
+                          ? "Cancelled"
+                          : "Confirmed"}
                       </small>
                     </div>
                     {canManageBooking(item) && (
@@ -785,15 +867,13 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                         <button
                           className="button button-outline button-small"
                           type="button"
-                          onClick={() => startReschedule(item)}
-                        >
+                          onClick={() => startReschedule(item)}>
                           <RotateCcw size={14} /> Reschedule
                         </button>
                         <button
                           className="button button-outline button-small"
                           type="button"
-                          onClick={() => void cancelBooking(item)}
-                        >
+                          onClick={() => void cancelBooking(item)}>
                           Cancel
                         </button>
                       </div>
@@ -804,9 +884,13 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
             )}
           </div>
           <div className="my-rentals-card">
-            <h3><PackageOpen size={17} /> Your listings</h3>
+            <h3>
+              <PackageOpen size={17} /> Your listings
+            </h3>
             {myRentals.equipment.length === 0 ? (
-              <p className="my-rentals-empty">Equipment you list for rent will appear here.</p>
+              <p className="my-rentals-empty">
+                Equipment you list for rent will appear here.
+              </p>
             ) : (
               <div className="my-rental-list">
                 {myRentals.equipment.map((item) => (
@@ -814,9 +898,11 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                     <div className="my-rental-row-details">
                       <strong>{item.name}</strong>
                       <span>
-                        {governorateName(item.location)} · {formatTnd(item.dailyPriceTnd)} / day
+                        {governorateName(item.location)} ·{" "}
+                        {formatTnd(item.dailyPriceTnd)} / day
                       </span>
-                      <small className={`rental-booking-status ${item.active ? "is-confirmed" : "is-cancelled"}`}>
+                      <small
+                        className={`rental-booking-status ${item.active ? "is-confirmed" : "is-cancelled"}`}>
                         {item.active ? "Available" : "Unavailable"}
                       </small>
                     </div>
@@ -825,16 +911,16 @@ export default function RentalsPage({ user, token }: RentalsPageProps) {
                         <button
                           className="button button-outline button-small"
                           type="button"
-                          onClick={() => startEdit(item)}
-                        >
+                          onClick={() => startEdit(item)}>
                           <Pencil size={14} /> Edit
                         </button>
                       )}
                       <button
                         className="button button-outline button-small"
                         type="button"
-                        onClick={() => void setListingActive(item, !item.active)}
-                      >
+                        onClick={() =>
+                          void setListingActive(item, !item.active)
+                        }>
                         {item.active ? "Mark unavailable" : "Make available"}
                       </button>
                     </div>

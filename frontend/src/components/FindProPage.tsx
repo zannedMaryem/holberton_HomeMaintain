@@ -60,9 +60,10 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
         if (!active) return;
         setServices(serviceResponse.data);
         setGovernorates(governorateResponse.data);
-        const job = savedJobResponse?.data.status === "open"
-          ? savedJobResponse.data
-          : null;
+        const job =
+          savedJobResponse?.data.status === "open"
+            ? savedJobResponse.data
+            : null;
         if (!job) {
           window.sessionStorage.removeItem("homemaintain-find-pro-job-id");
         }
@@ -134,13 +135,17 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
     setSendingRequest(true);
     setError("");
     try {
-      await apiRequest(`/jobs/${encodeURIComponent(job.id)}/applications`, token, {
-        method: "POST",
-        body: {
-          technicianProfileId: technician.id,
-          proposalMessage: `I would like to request your help with “${job.title}”.`,
+      await apiRequest(
+        `/jobs/${encodeURIComponent(job.id)}/applications`,
+        token,
+        {
+          method: "POST",
+          body: {
+            technicianProfileId: technician.id,
+            proposalMessage: `I would like to request your help with “${job.title}”.`,
+          },
         },
-      });
+      );
       window.sessionStorage.removeItem("homemaintain-find-pro-job-id");
       setRequestedTechnicianId(technician.id);
       setShowJobRequestForm(false);
@@ -204,16 +209,21 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
         <div>
           <span className="eyebrow">LOCAL PROFESSIONALS</span>
           <h2>Find the right pro for your home.</h2>
-          <p>Choose a service and governorate to see technicians working nearby.</p>
+          <p>
+            Choose a service and governorate to see technicians working nearby.
+          </p>
           {requestJob && (
             <p className="feedback feedback-success" role="status">
-              Showing technicians for “{requestJob.title}”. Choose a profile to send a job request.
+              Showing technicians for “{requestJob.title}”. Choose a profile to
+              send a job request.
             </p>
           )}
         </div>
         <div className="find-pro-trust-note">
           <ShieldCheck size={18} />
-          <span>Compare profiles, then post a repair to receive a proposal.</span>
+          <span>
+            Compare profiles, then post a repair to receive a proposal.
+          </span>
         </div>
       </div>
 
@@ -223,10 +233,11 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
           <select
             value={serviceId}
             onChange={(event) => setServiceId(event.target.value)}
-            disabled={loadingOptions || Boolean(requestJob)}
-          >
+            disabled={loadingOptions || Boolean(requestJob)}>
             {services.map((service) => (
-              <option value={service.id} key={service.id}>{service.name}</option>
+              <option value={service.id} key={service.id}>
+                {service.name}
+              </option>
             ))}
           </select>
         </label>
@@ -235,8 +246,7 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
           <select
             value={location}
             onChange={(event) => setLocation(event.target.value)}
-            disabled={loadingOptions || Boolean(requestJob)}
-          >
+            disabled={loadingOptions || Boolean(requestJob)}>
             {governorates.map((governorate) => (
               <option value={governorate.id} key={governorate.id}>
                 {governorate.name}
@@ -255,7 +265,11 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
         </label>
       </div>
 
-      {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+      {error && (
+        <p className="feedback feedback-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="find-pro-layout">
         <section className="technician-results">
@@ -269,21 +283,29 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
               <h3>Professionals in your area</h3>
             </div>
             <span className="jobs-count">
-              {loadingResults ? "Searching…" : `${visibleTechnicians.length} ${visibleTechnicians.length === 1 ? "pro" : "pros"}`}
+              {loadingResults
+                ? "Searching…"
+                : `${visibleTechnicians.length} ${visibleTechnicians.length === 1 ? "pro" : "pros"}`}
             </span>
           </div>
           {loadingResults ? (
-            <div className="empty-workspace">Searching matching service areas…</div>
+            <div className="empty-workspace">
+              Searching matching service areas…
+            </div>
           ) : visibleTechnicians.length === 0 ? (
             <div className="empty-workspace">
-              <span className="empty-icon"><UserRound size={22} /></span>
+              <span className="empty-icon">
+                <UserRound size={22} />
+              </span>
               <strong>No technicians found in this area</strong>
-              <span>Try a different service or governorate, or post a repair for professionals to find.</span>
+              <span>
+                Try a different service or governorate, or post a repair for
+                professionals to find.
+              </span>
               <button
                 className="button button-primary button-small"
                 type="button"
-                onClick={onPostRepair}
-              >
+                onClick={onPostRepair}>
                 Post a repair <ArrowRight size={15} />
               </button>
             </div>
@@ -294,8 +316,7 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                 return (
                   <article
                     className={`technician-result-card ${isSelected ? "is-selected" : ""}`}
-                    key={technician.id}
-                  >
+                    key={technician.id}>
                     <TechnicianAvatar
                       name={technician.displayName}
                       photoDataUrl={technician.photoDataUrl}
@@ -304,11 +325,15 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                     <div className="technician-result-copy">
                       <div className="technician-result-name">
                         <h4>{technician.displayName}</h4>
-                        <span><BadgeCheck size={14} /> Active profile</span>
+                        <span>
+                          <BadgeCheck size={14} /> Active profile
+                        </span>
                       </div>
                       <p>{technician.description}</p>
                       <div className="job-meta">
-                        <span><MapPin size={14} /> {formatGovernorate(location)}</span>
+                        <span>
+                          <MapPin size={14} /> {formatGovernorate(location)}
+                        </span>
                         <span>{technician.service.name}</span>
                       </div>
                       <div className="technician-rating-summary">
@@ -320,13 +345,10 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                     <button
                       className="button button-outline button-small"
                       type="button"
-                      onClick={() =>
-                        {
-                          setSelectedTechnician(isSelected ? null : technician);
-                          setShowJobRequestForm(false);
-                        }
-                      }
-                    >
+                      onClick={() => {
+                        setSelectedTechnician(isSelected ? null : technician);
+                        setShowJobRequestForm(false);
+                      }}>
                       {isSelected ? "Selected" : "View profile"}
                     </button>
                   </article>
@@ -348,13 +370,21 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                 />
                 <div>
                   <h3>{selectedTechnician.displayName}</h3>
-                  <span><BadgeCheck size={14} /> Active in {formatGovernorate(location)}</span>
+                  <span>
+                    <BadgeCheck size={14} /> Active in{" "}
+                    {formatGovernorate(location)}
+                  </span>
                 </div>
               </div>
-              <p className="pro-detail-description">{selectedTechnician.description}</p>
+              <p className="pro-detail-description">
+                {selectedTechnician.description}
+              </p>
               <div className="pro-detail-offering">
                 <strong>Service area</strong>
-                <span>{selectedTechnician.service.name} · {formatGovernorate(location)}</span>
+                <span>
+                  {selectedTechnician.service.name} ·{" "}
+                  {formatGovernorate(location)}
+                </span>
               </div>
               <div className="technician-rating-summary">
                 {selectedTechnician.ratings.average === null
@@ -370,8 +400,7 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
               {showJobRequestForm && !requestJob ? (
                 <form
                   className="form-stack find-pro-request-form"
-                  onSubmit={createJobAndRequestTechnician}
-                >
+                  onSubmit={createJobAndRequestTechnician}>
                   <label>
                     Job title
                     <input
@@ -391,7 +420,9 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                       maxLength={2000}
                       rows={3}
                       value={requestDescription}
-                      onChange={(event) => setRequestDescription(event.target.value)}
+                      onChange={(event) =>
+                        setRequestDescription(event.target.value)
+                      }
                       placeholder="Describe what needs fixing."
                     />
                   </label>
@@ -400,16 +431,16 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                       className="button button-outline button-small"
                       type="button"
                       onClick={() => setShowJobRequestForm(false)}
-                      disabled={sendingRequest}
-                    >
+                      disabled={sendingRequest}>
                       Cancel
                     </button>
                     <button
                       className="button button-primary button-small"
                       type="submit"
-                      disabled={sendingRequest}
-                    >
-                      {sendingRequest ? "Sending request…" : "Create job & request pro"}
+                      disabled={sendingRequest}>
+                      {sendingRequest
+                        ? "Sending request…"
+                        : "Create job & request pro"}
                     </button>
                   </div>
                 </form>
@@ -418,26 +449,41 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
                   className="button button-primary button-wide"
                   type="button"
                   onClick={() => void requestTechnician(selectedTechnician)}
-                  disabled={sendingRequest || requestedTechnicianId === selectedTechnician.id}
-                >
+                  disabled={
+                    sendingRequest ||
+                    requestedTechnicianId === selectedTechnician.id
+                  }>
                   {requestJob
                     ? requestedTechnicianId === selectedTechnician.id
                       ? "Request sent"
                       : sendingRequest
                         ? "Sending request…"
                         : "Request this technician"
-                    : "Create a job request for this pro"} <ArrowRight size={16} />
+                    : "Create a job request for this pro"}{" "}
+                  <ArrowRight size={16} />
                 </button>
               )}
             </>
           ) : (
             <div className="pro-detail-empty">
-              <span className="workspace-card-icon"><UserRound size={21} /></span>
+              <span className="workspace-card-icon">
+                <UserRound size={21} />
+              </span>
               <h3>Choose a professional</h3>
-              <p>Select a profile to review service details{requestJob ? " and request help with your repair" : " and continue to a repair request"}.</p>
+              <p>
+                Select a profile to review service details
+                {requestJob
+                  ? " and request help with your repair"
+                  : " and continue to a repair request"}
+                .
+              </p>
               <div className="pro-detail-info">
                 <ShieldCheck size={17} />
-                <p>{requestJob ? "Send a request for this open job; the technician can accept or decline." : "Choose a professional before creating a repair job."}</p>
+                <p>
+                  {requestJob
+                    ? "Send a request for this open job; the technician can accept or decline."
+                    : "Choose a professional before creating a repair job."}
+                </p>
               </div>
             </div>
           )}
@@ -446,7 +492,6 @@ export default function FindProPage({ token, onPostRepair }: FindProPageProps) {
     </div>
   );
 }
-
 
 function formatGovernorate(value: string): string {
   return value

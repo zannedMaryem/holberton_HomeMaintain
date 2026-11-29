@@ -46,7 +46,10 @@ export default function AuthenticatedPage({
 
   if (page === "find-pro") {
     return user.role === "homeowner" ? (
-      <FindProPage token={token} onPostRepair={() => onNavigate("my-repairs")} />
+      <FindProPage
+        token={token}
+        onPostRepair={() => onNavigate("my-repairs")}
+      />
     ) : (
       <UnavailablePage title="Find a pro" />
     );

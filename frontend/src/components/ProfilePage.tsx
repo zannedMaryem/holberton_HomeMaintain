@@ -1,12 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  KeyRound,
-  Mail,
-  Plus,
-  ShieldAlert,
-  UserRound,
-  X,
-} from "lucide-react";
+import { KeyRound, Mail, Plus, ShieldAlert, UserRound, X } from "lucide-react";
 import {
   apiRequest,
   type Account,
@@ -70,7 +63,8 @@ export default function ProfilePage({
     () => emptyTechnicianForm(user),
   );
   const [loadingProfile, setLoadingProfile] = useState(true);
-  const [homeownerRatings, setHomeownerRatings] = useState<RatingSummary | null>(null);
+  const [homeownerRatings, setHomeownerRatings] =
+    useState<RatingSummary | null>(null);
   const [savingAccount, setSavingAccount] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
   const [savingTechnician, setSavingTechnician] = useState(false);
@@ -106,7 +100,9 @@ export default function ProfilePage({
 
       if (serviceResult.status === "fulfilled") {
         setServices(serviceResult.value.data);
-        setSelectedServiceId((current) => current || serviceResult.value.data[0]?.id || "");
+        setSelectedServiceId(
+          (current) => current || serviceResult.value.data[0]?.id || "",
+        );
       } else {
         setTechnicianError(errorMessage(serviceResult.reason));
       }
@@ -135,13 +131,13 @@ export default function ProfilePage({
         setSelectedServiceId(
           profile.offerings[0]?.service.id ??
             (serviceResult.status === "fulfilled"
-              ? serviceResult.value.data[0]?.id ?? ""
+              ? (serviceResult.value.data[0]?.id ?? "")
               : ""),
         );
         setSelectedGovernorateId(
           profile.offerings[0]?.governorates[0] ??
             (governorateResult.status === "fulfilled"
-              ? governorateResult.value.data[0]?.id ?? ""
+              ? (governorateResult.value.data[0]?.id ?? "")
               : ""),
         );
       } else if (
@@ -301,23 +297,19 @@ export default function ProfilePage({
     try {
       const response = await apiRequest<
         ApiEnvelope<TechnicianProfile> & { token: string; user: Account }
-      >(
-        "/technicians/me/profile",
-        token,
-        {
-          method: "PUT",
-          body: {
-            displayName: technicianForm.displayName,
-            description: technicianForm.description,
-            photoDataUrl: technicianForm.photoDataUrl,
-            active: technicianProfile?.active ?? true,
-            offerings: offerings.map(([serviceId, areas]) => ({
-              serviceId,
-              governorates: areas,
-            })),
-          },
+      >("/technicians/me/profile", token, {
+        method: "PUT",
+        body: {
+          displayName: technicianForm.displayName,
+          description: technicianForm.description,
+          photoDataUrl: technicianForm.photoDataUrl,
+          active: technicianProfile?.active ?? true,
+          offerings: offerings.map(([serviceId, areas]) => ({
+            serviceId,
+            governorates: areas,
+          })),
         },
-      );
+      });
       setTechnicianProfile(response.data);
       onUserUpdate(response.user);
       onTokenUpdate(response.token);
@@ -332,7 +324,12 @@ export default function ProfilePage({
 
   const setTechnicianActive = async (active: boolean) => {
     if (!technicianProfile) return;
-    if (!active && !window.confirm("Deactivate your professional profile? Your job history will remain saved.")) {
+    if (
+      !active &&
+      !window.confirm(
+        "Deactivate your professional profile? Your job history will remain saved.",
+      )
+    ) {
       return;
     }
     setSavingTechnician(true);
@@ -367,7 +364,9 @@ export default function ProfilePage({
         });
         setTechnicianProfile({ ...technicianProfile, active: false });
         onTechnicianProfileStatusChange(false);
-        setTechnicianNotice("Your profile is deactivated; your repair history remains available.");
+        setTechnicianNotice(
+          "Your profile is deactivated; your repair history remains available.",
+        );
       }
     } catch (requestError) {
       setTechnicianError(errorMessage(requestError));
@@ -384,19 +383,27 @@ export default function ProfilePage({
           <h2>Your account, your details.</h2>
           <p>Update your account information and sign-in security.</p>
         </div>
-        <span className="profile-large-avatar">{getInitials(user.fullName)}</span>
+        <span className="profile-large-avatar">
+          {getInitials(user.fullName)}
+        </span>
       </div>
 
       <div
         className={`profile-page-grid ${
-          user.role === "technician" ? "technician-profile-grid" : "homeowner-profile-grid"
-        }`}
-      >
+          user.role === "technician"
+            ? "technician-profile-grid"
+            : "homeowner-profile-grid"
+        }`}>
         <div className="profile-settings-column">
           <section className="profile-settings-card">
             <div className="profile-section-heading">
-              <span className="workspace-card-icon"><UserRound size={20} /></span>
-              <div><h3>Personal details</h3><p>Change the name shown on your account.</p></div>
+              <span className="workspace-card-icon">
+                <UserRound size={20} />
+              </span>
+              <div>
+                <h3>Personal details</h3>
+                <p>Change the name shown on your account.</p>
+              </div>
             </div>
             <form className="form-stack" onSubmit={saveAccount}>
               <div className="form-row">
@@ -407,7 +414,12 @@ export default function ProfilePage({
                     minLength={2}
                     maxLength={50}
                     value={nameForm.firstName}
-                    onChange={(event) => setNameForm({ ...nameForm, firstName: event.target.value })}
+                    onChange={(event) =>
+                      setNameForm({
+                        ...nameForm,
+                        firstName: event.target.value,
+                      })
+                    }
                   />
                 </label>
                 <label>
@@ -417,22 +429,37 @@ export default function ProfilePage({
                     minLength={2}
                     maxLength={50}
                     value={nameForm.lastName}
-                    onChange={(event) => setNameForm({ ...nameForm, lastName: event.target.value })}
+                    onChange={(event) =>
+                      setNameForm({ ...nameForm, lastName: event.target.value })
+                    }
                   />
                 </label>
               </div>
-              <button className="button button-primary button-small" disabled={savingAccount}>
+              <button
+                className="button button-primary button-small"
+                disabled={savingAccount}>
                 Save name
               </button>
             </form>
-            {accountNotice && <p className="feedback feedback-success">{accountNotice}</p>}
-            {accountError && <p className="feedback feedback-error" role="alert">{accountError}</p>}
+            {accountNotice && (
+              <p className="feedback feedback-success">{accountNotice}</p>
+            )}
+            {accountError && (
+              <p className="feedback feedback-error" role="alert">
+                {accountError}
+              </p>
+            )}
           </section>
 
           <section className="profile-settings-card">
             <div className="profile-section-heading">
-              <span className="workspace-card-icon"><Mail size={20} /></span>
-              <div><h3>Email address</h3><p>Used for signing in to HomeMaintain.</p></div>
+              <span className="workspace-card-icon">
+                <Mail size={20} />
+              </span>
+              <div>
+                <h3>Email address</h3>
+                <p>Used for signing in to HomeMaintain.</p>
+              </div>
             </div>
             <form className="form-stack" onSubmit={saveEmail}>
               <label>
@@ -447,10 +474,11 @@ export default function ProfilePage({
               </label>
               <button
                 className={`button ${
-                  user.role === "technician" ? "button-primary" : "button-outline"
+                  user.role === "technician"
+                    ? "button-primary"
+                    : "button-outline"
                 } button-small`}
-                disabled={savingAccount}
-              >
+                disabled={savingAccount}>
                 Update email
               </button>
             </form>
@@ -458,8 +486,13 @@ export default function ProfilePage({
 
           <section className="profile-settings-card">
             <div className="profile-section-heading">
-              <span className="workspace-card-icon"><KeyRound size={20} /></span>
-              <div><h3>Password and security</h3><p>Choose a strong password you don’t use elsewhere.</p></div>
+              <span className="workspace-card-icon">
+                <KeyRound size={20} />
+              </span>
+              <div>
+                <h3>Password and security</h3>
+                <p>Choose a strong password you don’t use elsewhere.</p>
+              </div>
             </div>
             <form className="form-stack" onSubmit={savePassword}>
               <label>
@@ -485,21 +518,32 @@ export default function ProfilePage({
                 />
               </label>
               <span className="form-hint">
-                Use 8–72 characters with uppercase, lowercase, a number, and a special character.
+                Use 8–72 characters with uppercase, lowercase, a number, and a
+                special character.
               </span>
-              <button className="button button-primary button-small" disabled={savingPassword}>
+              <button
+                className="button button-primary button-small"
+                disabled={savingPassword}>
                 Update password
               </button>
             </form>
-            {passwordNotice && <p className="feedback feedback-success">{passwordNotice}</p>}
-            {passwordError && <p className="feedback feedback-error" role="alert">{passwordError}</p>}
+            {passwordNotice && (
+              <p className="feedback feedback-success">{passwordNotice}</p>
+            )}
+            {passwordError && (
+              <p className="feedback feedback-error" role="alert">
+                {passwordError}
+              </p>
+            )}
           </section>
         </div>
 
         {homeownerRatings && (
           <section className="profile-settings-card">
             <div className="profile-section-heading">
-              <span className="workspace-card-icon"><UserRound size={20} /></span>
+              <span className="workspace-card-icon">
+                <UserRound size={20} />
+              </span>
               <div>
                 <h3>Homeowner ratings</h3>
                 <p>Ratings technicians have left after completed jobs.</p>
@@ -516,13 +560,22 @@ export default function ProfilePage({
         {user.role !== "admin" && (
           <section className="profile-settings-card technician-profile-settings">
             <div className="profile-section-heading">
-              <span className="workspace-card-icon"><ShieldAlert size={20} /></span>
+              <span className="workspace-card-icon">
+                <ShieldAlert size={20} />
+              </span>
               <div>
                 <h3>Professional profile</h3>
-                <p>Set up the services and areas homeowners can find you for.</p>
+                <p>
+                  Set up the services and areas homeowners can find you for.
+                </p>
               </div>
               {technicianProfile && (
-                <span className={technicianProfile.active ? "profile-active-pill" : "profile-inactive-pill"}>
+                <span
+                  className={
+                    technicianProfile.active
+                      ? "profile-active-pill"
+                      : "profile-inactive-pill"
+                  }>
                   {technicianProfile.active ? "Active" : "Inactive"}
                 </span>
               )}
@@ -531,7 +584,9 @@ export default function ProfilePage({
               <p className="form-hint">Loading technician profile…</p>
             ) : (
               <>
-                <form className="form-stack profile-form" onSubmit={saveTechnicianProfile}>
+                <form
+                  className="form-stack profile-form"
+                  onSubmit={saveTechnicianProfile}>
                   <label>
                     Display name
                     <input
@@ -540,7 +595,10 @@ export default function ProfilePage({
                       maxLength={50}
                       value={technicianForm.displayName}
                       onChange={(event) =>
-                        setTechnicianForm({ ...technicianForm, displayName: event.target.value })
+                        setTechnicianForm({
+                          ...technicianForm,
+                          displayName: event.target.value,
+                        })
                       }
                     />
                   </label>
@@ -553,7 +611,10 @@ export default function ProfilePage({
                       rows={4}
                       value={technicianForm.description}
                       onChange={(event) =>
-                        setTechnicianForm({ ...technicianForm, description: event.target.value })
+                        setTechnicianForm({
+                          ...technicianForm,
+                          description: event.target.value,
+                        })
                       }
                     />
                   </label>
@@ -564,7 +625,10 @@ export default function ProfilePage({
                     />
                     <div className="technician-photo-copy">
                       <strong>Profile photo</strong>
-                      <span>Choose a JPEG, PNG, or WebP image. It will be resized before saving.</span>
+                      <span>
+                        Choose a JPEG, PNG, or WebP image. It will be resized
+                        before saving.
+                      </span>
                     </div>
                     <label className="button button-outline button-small photo-upload-button">
                       Choose photo
@@ -587,8 +651,7 @@ export default function ProfilePage({
                             ...current,
                             photoDataUrl: null,
                           }))
-                        }
-                      >
+                        }>
                         Remove photo
                       </button>
                     )}
@@ -603,8 +666,7 @@ export default function ProfilePage({
                           value={selectedServiceId}
                           onChange={(event) =>
                             setSelectedServiceId(event.target.value)
-                          }
-                        >
+                          }>
                           {services.map((service) => (
                             <option value={service.id} key={service.id}>
                               {service.name}
@@ -619,8 +681,7 @@ export default function ProfilePage({
                           value={selectedGovernorateId}
                           onChange={(event) =>
                             setSelectedGovernorateId(event.target.value)
-                          }
-                        >
+                          }>
                           {governorates.map((governorate) => (
                             <option value={governorate.id} key={governorate.id}>
                               {governorate.name}
@@ -633,8 +694,7 @@ export default function ProfilePage({
                       className="button button-outline button-small"
                       type="button"
                       disabled={!services.length || !governorates.length}
-                      onClick={addOffering}
-                    >
+                      onClick={addOffering}>
                       <Plus size={14} /> Add service area
                     </button>
                     <div className="technician-offering-list">
@@ -642,25 +702,25 @@ export default function ProfilePage({
                         ([serviceId, areaIds]) =>
                           areaIds.map((governorateId) => {
                             const serviceName =
-                              services.find((service) => service.id === serviceId)
-                                ?.name ?? "Service";
+                              services.find(
+                                (service) => service.id === serviceId,
+                              )?.name ?? "Service";
                             const governorateName =
                               governorates.find(
-                                (governorate) => governorate.id === governorateId,
+                                (governorate) =>
+                                  governorate.id === governorateId,
                               )?.name ?? governorateId;
                             return (
                               <span
                                 className="technician-offering-chip"
-                                key={`${serviceId}-${governorateId}`}
-                              >
+                                key={`${serviceId}-${governorateId}`}>
                                 {serviceName} · {governorateName}
                                 <button
                                   type="button"
                                   aria-label={`Remove ${serviceName} in ${governorateName}`}
                                   onClick={() =>
                                     removeOffering(serviceId, governorateId)
-                                  }
-                                >
+                                  }>
                                   <X size={13} />
                                 </button>
                               </span>
@@ -672,7 +732,9 @@ export default function ProfilePage({
                       Add every service and governorate where you accept work.
                     </p>
                   </fieldset>
-                  <button className="button button-primary button-wide" disabled={savingTechnician}>
+                  <button
+                    className="button button-primary button-wide"
+                    disabled={savingTechnician}>
                     Save professional profile
                   </button>
                 </form>
@@ -681,9 +743,12 @@ export default function ProfilePage({
                     className={`button ${technicianProfile.active ? "button-danger-quiet" : "button-outline"} button-wide profile-status-action`}
                     type="button"
                     disabled={savingTechnician}
-                    onClick={() => void setTechnicianActive(!technicianProfile.active)}
-                  >
-                    {technicianProfile.active ? "Deactivate profile" : "Reactivate profile"}
+                    onClick={() =>
+                      void setTechnicianActive(!technicianProfile.active)
+                    }>
+                    {technicianProfile.active
+                      ? "Deactivate profile"
+                      : "Reactivate profile"}
                   </button>
                 )}
                 {technicianProfile && (
@@ -695,8 +760,14 @@ export default function ProfilePage({
                 )}
               </>
             )}
-            {technicianNotice && <p className="feedback feedback-success">{technicianNotice}</p>}
-            {technicianError && <p className="feedback feedback-error" role="alert">{technicianError}</p>}
+            {technicianNotice && (
+              <p className="feedback feedback-success">{technicianNotice}</p>
+            )}
+            {technicianError && (
+              <p className="feedback feedback-error" role="alert">
+                {technicianError}
+              </p>
+            )}
           </section>
         )}
       </div>
@@ -714,7 +785,9 @@ function getInitials(name: string): string {
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "The request could not be completed.";
+  return error instanceof Error
+    ? error.message
+    : "The request could not be completed.";
 }
 
 async function compressProfilePhoto(file: File): Promise<string> {
@@ -730,7 +803,8 @@ async function compressProfilePhoto(file: File): Promise<string> {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const loadedImage = new Image();
       loadedImage.onload = () => resolve(loadedImage);
-      loadedImage.onerror = () => reject(new Error("Could not read this image."));
+      loadedImage.onerror = () =>
+        reject(new Error("Could not read this image."));
       loadedImage.src = objectUrl;
     });
     const side = Math.min(image.naturalWidth, image.naturalHeight);
@@ -755,7 +829,9 @@ async function compressProfilePhoto(file: File): Promise<string> {
     );
     const photoDataUrl = canvas.toDataURL("image/webp", 0.72);
     if (photoDataUrl.length > 75_000) {
-      throw new Error("This photo could not be compressed enough. Choose another image.");
+      throw new Error(
+        "This photo could not be compressed enough. Choose another image.",
+      );
     }
     return photoDataUrl;
   } finally {

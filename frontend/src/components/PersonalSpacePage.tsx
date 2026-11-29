@@ -8,12 +8,7 @@ import {
   Search,
   Wrench,
 } from "lucide-react";
-import {
-  apiRequest,
-  type Account,
-  type ApiEnvelope,
-  type Job,
-} from "../api";
+import { apiRequest, type Account, type ApiEnvelope, type Job } from "../api";
 import type { AppPage } from "../navigation";
 import { KitchenIllustration } from "./HomeMaintainArt";
 
@@ -51,7 +46,8 @@ export default function PersonalSpacePage({
         setJobs(mineResponse.data);
         setAvailableJobs(
           availableResponse.data.filter(
-            (job) => job.reporter?.id !== user.id &&
+            (job) =>
+              job.reporter?.id !== user.id &&
               !mineResponse.data.some((mine) => mine.id === job.id),
           ),
         );
@@ -73,10 +69,7 @@ export default function PersonalSpacePage({
     };
   }, [hasActiveTechnicianProfile, refreshVersion, token, user.id]);
 
-  const respondToRequest = async (
-    job: Job,
-    decision: "accept" | "decline",
-  ) => {
+  const respondToRequest = async (job: Job, decision: "accept" | "decline") => {
     if (!job.applicationId) return;
     setRespondingTo(job.id);
     setError("");
@@ -110,14 +103,19 @@ export default function PersonalSpacePage({
       job.applicationStatus === "pending",
   );
   const currentJobs = jobs.filter((job) =>
-    isHomeowner ? job.status === "open" || job.status === "assigned" : job.status === "assigned",
+    isHomeowner
+      ? job.status === "open" || job.status === "assigned"
+      : job.status === "assigned",
   );
   const heroSlides = [
     ...incomingRequests.map((job) => ({ kind: "pending" as const, job })),
-    ...currentJobs.slice(0, 3).map((job) => ({ kind: "current" as const, job })),
+    ...currentJobs
+      .slice(0, 3)
+      .map((job) => ({ kind: "current" as const, job })),
     ...availableJobs.map((job) => ({ kind: "available" as const, job })),
   ];
-  const activeHeroSlide = heroSlides[heroSlideIndex % Math.max(heroSlides.length, 1)];
+  const activeHeroSlide =
+    heroSlides[heroSlideIndex % Math.max(heroSlides.length, 1)];
   const firstName = user.fullName.trim().split(/\s+/)[0] || user.fullName;
 
   useEffect(() => {
@@ -148,8 +146,7 @@ export default function PersonalSpacePage({
                   ? "find-job"
                   : "profile",
             )
-          }
-        >
+          }>
           {isHomeowner || !hasActiveTechnicianProfile ? (
             <ClipboardPlus size={16} />
           ) : (
@@ -163,7 +160,11 @@ export default function PersonalSpacePage({
         </button>
       </header>
 
-      {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+      {error && (
+        <p className="feedback feedback-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <section className="overview-hero">
         <div className="overview-hero-copy">
@@ -178,7 +179,8 @@ export default function PersonalSpacePage({
               </span>
               <h2>{activeHeroSlide.job.title}</h2>
               <p>
-                {activeHeroSlide.job.service.name} · {activeHeroSlide.job.location}
+                {activeHeroSlide.job.service.name} ·{" "}
+                {activeHeroSlide.job.location}
                 {activeHeroSlide.kind === "pending"
                   ? " · A homeowner is requesting your help."
                   : activeHeroSlide.kind === "available"
@@ -191,23 +193,24 @@ export default function PersonalSpacePage({
                     className="button button-primary button-small"
                     type="button"
                     disabled={respondingTo === activeHeroSlide.job.id}
-                    onClick={() => void respondToRequest(activeHeroSlide.job, "accept")}
-                  >
+                    onClick={() =>
+                      void respondToRequest(activeHeroSlide.job, "accept")
+                    }>
                     Accept
                   </button>
                   <button
                     className="button button-outline button-small"
                     type="button"
                     disabled={respondingTo === activeHeroSlide.job.id}
-                    onClick={() => void respondToRequest(activeHeroSlide.job, "decline")}
-                  >
+                    onClick={() =>
+                      void respondToRequest(activeHeroSlide.job, "decline")
+                    }>
                     Decline
                   </button>
                   <button
                     className="overview-hero-link"
                     type="button"
-                    onClick={() => onNavigate("my-repairs")}
-                  >
+                    onClick={() => onNavigate("my-repairs")}>
                     View all repairs <ArrowRight size={16} />
                   </button>
                 </div>
@@ -216,22 +219,31 @@ export default function PersonalSpacePage({
                   className="overview-hero-link"
                   type="button"
                   onClick={() =>
-                    onNavigate(activeHeroSlide.kind === "available" ? "find-job" : "my-repairs")
-                  }
-                >
-                  {activeHeroSlide.kind === "available" ? "Browse available jobs" : "View your repairs"}
+                    onNavigate(
+                      activeHeroSlide.kind === "available"
+                        ? "find-job"
+                        : "my-repairs",
+                    )
+                  }>
+                  {activeHeroSlide.kind === "available"
+                    ? "Browse available jobs"
+                    : "View your repairs"}
                   <ArrowRight size={16} />
                 </button>
               )}
               {heroSlides.length > 1 && (
-                <div className="overview-hero-indicators" aria-label="Overview cards">
+                <div
+                  className="overview-hero-indicators"
+                  aria-label="Overview cards">
                   {heroSlides.map((slide, index) => (
                     <button
                       type="button"
                       key={`${slide.kind}-${slide.job.id}`}
                       className={index === heroSlideIndex ? "is-active" : ""}
                       aria-label={`Show ${slide.kind} job ${index + 1}`}
-                      aria-current={index === heroSlideIndex ? "true" : undefined}
+                      aria-current={
+                        index === heroSlideIndex ? "true" : undefined
+                      }
                       onClick={() => setHeroSlideIndex(index)}
                     />
                   ))}
@@ -243,7 +255,11 @@ export default function PersonalSpacePage({
               <span className="overview-hero-kicker">
                 {isHomeowner ? "HOME CARE, MADE SIMPLE" : "YOUR WORKSPACE"}
               </span>
-              <h2>{isHomeowner ? "Your home, in good hands." : "Your work, all in one place."}</h2>
+              <h2>
+                {isHomeowner
+                  ? "Your home, in good hands."
+                  : "Your work, all in one place."}
+              </h2>
               <p>
                 {isHomeowner
                   ? "Keep track of repairs, find trusted local professionals, and take the next step when you’re ready."
@@ -260,8 +276,7 @@ export default function PersonalSpacePage({
                         ? "find-job"
                         : "profile",
                   )
-                }
-              >
+                }>
                 {isHomeowner
                   ? "View your repairs"
                   : hasActiveTechnicianProfile
@@ -289,28 +304,35 @@ export default function PersonalSpacePage({
           <button
             className="overview-text-link"
             type="button"
-            onClick={() => onNavigate("my-repairs")}
-          >
+            onClick={() => onNavigate("my-repairs")}>
             All repairs <ArrowRight size={15} />
           </button>
         </div>
         <div className="overview-stat-grid">
           <div className="overview-stat-card">
-            <span className="overview-stat-icon"><BriefcaseBusiness size={18} /></span>
+            <span className="overview-stat-icon">
+              <BriefcaseBusiness size={18} />
+            </span>
             <div>
               <strong>{loading ? "—" : jobs.length}</strong>
-              <span>{isHomeowner ? "Repairs and requests" : "Jobs in your account"}</span>
+              <span>
+                {isHomeowner ? "Repairs and requests" : "Jobs in your account"}
+              </span>
             </div>
           </div>
           <div className="overview-stat-card">
-            <span className="overview-stat-icon overview-stat-icon-active"><CalendarDays size={18} /></span>
+            <span className="overview-stat-icon overview-stat-icon-active">
+              <CalendarDays size={18} />
+            </span>
             <div>
               <strong>{loading ? "—" : activeJobs.length}</strong>
               <span>In progress</span>
             </div>
           </div>
           <div className="overview-stat-card">
-            <span className="overview-stat-icon overview-stat-icon-complete"><CheckCircle2 size={18} /></span>
+            <span className="overview-stat-icon overview-stat-icon-complete">
+              <CheckCircle2 size={18} />
+            </span>
             <div>
               <strong>{loading ? "—" : completedJobs.length}</strong>
               <span>Completed</span>
@@ -328,8 +350,7 @@ export default function PersonalSpacePage({
           <button
             className="overview-text-link"
             type="button"
-            onClick={() => onNavigate("my-repairs")}
-          >
+            onClick={() => onNavigate("my-repairs")}>
             See all <ArrowRight size={15} />
           </button>
         </div>
@@ -337,7 +358,9 @@ export default function PersonalSpacePage({
           <div className="overview-empty">Loading your repair activity…</div>
         ) : overviewJobs.length === 0 ? (
           <div className="overview-empty overview-empty-card">
-            <span className="overview-stat-icon"><BriefcaseBusiness size={18} /></span>
+            <span className="overview-stat-icon">
+              <BriefcaseBusiness size={18} />
+            </span>
             <div>
               <strong>No repairs yet</strong>
               <p>
@@ -357,13 +380,13 @@ export default function PersonalSpacePage({
                       ? "find-job"
                       : "profile",
                 )
-              }
-            >
+              }>
               {isHomeowner
                 ? "Start a repair"
                 : hasActiveTechnicianProfile
                   ? "Find a job"
-                  : "Create a profile"} <ArrowRight size={14} />
+                  : "Create a profile"}{" "}
+              <ArrowRight size={14} />
             </button>
           </div>
         ) : (
@@ -373,12 +396,15 @@ export default function PersonalSpacePage({
                 type="button"
                 className="overview-repair-row"
                 key={job.id}
-                onClick={() => onNavigate("my-repairs")}
-              >
-                <span className={`overview-status-dot overview-status-${job.status}`} />
+                onClick={() => onNavigate("my-repairs")}>
+                <span
+                  className={`overview-status-dot overview-status-${job.status}`}
+                />
                 <span className="overview-repair-copy">
                   <strong>{job.title}</strong>
-                  <small>{job.service.name} <span>·</span> {formatJobActivity(job)}</small>
+                  <small>
+                    {job.service.name} <span>·</span> {formatJobActivity(job)}
+                  </small>
                 </span>
                 {job.status === "assigned" && job.scheduledDate ? (
                   <span className="overview-repair-date">
@@ -411,9 +437,10 @@ export default function PersonalSpacePage({
                     ? "find-job"
                     : "profile",
               )
-            }
-          >
-            <span className="overview-stat-icon"><Search size={18} /></span>
+            }>
+            <span className="overview-stat-icon">
+              <Search size={18} />
+            </span>
             <span>
               <strong>
                 {isHomeowner
@@ -435,9 +462,10 @@ export default function PersonalSpacePage({
           <button
             className="overview-shortcut-card"
             type="button"
-            onClick={() => onNavigate("rentals")}
-          >
-            <span className="overview-stat-icon"><Wrench size={18} /></span>
+            onClick={() => onNavigate("rentals")}>
+            <span className="overview-stat-icon">
+              <Wrench size={18} />
+            </span>
             <span>
               <strong>Equipment rentals</strong>
               <small>Browse tools or list equipment for rent.</small>

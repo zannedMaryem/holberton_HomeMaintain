@@ -18,7 +18,11 @@ import type { AppPage } from "./navigation";
 import { readAppPage } from "./navigation";
 import AuthenticatedPage from "./components/AuthenticatedPage";
 import AuthDialog from "./components/AuthDialog";
-import { KitchenIllustration, RepairIllustration } from "./components/HomeMaintainArt";
+import diyImage from "./images/DIY.jpg";
+import toolsImage from "./images/rentequipment.jpg";
+import technicianImage from "./images/hiretech.jpg";
+import washerRepairImage from "./images/technician-repairing-washer.jpeg";
+import sinkRepairImage from "./images/fixsink.jpg";
 
 type AuthMode = "login" | "register";
 
@@ -31,6 +35,8 @@ const serviceCards = [
       "Understand a household issue and explore a practical, safety-minded next step.",
     note: "Repair guides are coming soon",
     art: "service-art-guide",
+    image: diyImage,
+    imageAlt: "A couple planning a do-it-yourself home improvement project",
   },
   {
     icon: Wrench,
@@ -40,6 +46,8 @@ const serviceCards = [
       "Find a clear path from the job you have to the tools that can help.",
     note: "Browse equipment rentals",
     art: "service-art-tools",
+    image: toolsImage,
+    imageAlt: "Common home repair tools and safety equipment",
   },
   {
     icon: UserRoundCheck,
@@ -49,6 +57,8 @@ const serviceCards = [
       "Post a job, review technician applications, and agree on an intervention time.",
     note: "Available through the job workspace",
     art: "service-art-technician",
+    image: technicianImage,
+    imageAlt: "A home repair technician ready to help",
   },
 ];
 
@@ -437,7 +447,11 @@ function App() {
             </div>
             <div className="hero-visual">
               <div className="hero-image-frame">
-                <KitchenIllustration />
+                <img
+                  className="hero-art-image"
+                  src={washerRepairImage}
+                  alt="A technician repairing a washing machine"
+                />
               </div>
               <div className="repair-preview-card">
                 <span className="preview-icon"><Wrench size={20} /></span>
@@ -482,11 +496,7 @@ function App() {
                 return (
                   <article className="service-card" key={card.title}>
                     <div className={`service-art ${card.art}`}>
-                      <span className="service-art-icon"><Icon size={34} strokeWidth={1.5} /></span>
-                      <span className="art-spark art-spark-one" />
-                      <span className="art-spark art-spark-two" />
-                      <span className="art-hill art-hill-one" />
-                      <span className="art-hill art-hill-two" />
+                      <img className="service-art-image" src={card.image} alt={card.imageAlt} />
                     </div>
                     <div className="service-card-content">
                       <span className="service-category"><Icon size={16} /> {card.category}</span>
@@ -543,7 +553,11 @@ function App() {
         <section className="section about-section" id="about">
           <div className="page-container about-grid">
             <div className="about-visual">
-              <RepairIllustration />
+              <img
+                className="about-art-image"
+                src={sinkRepairImage}
+                alt="A technician fixing a sink drain"
+              />
               <div className="image-caption">
                 <Check size={15} /> Thoughtful help, one step at a time
               </div>

@@ -67,20 +67,17 @@ export default function AuthDialog({
       className="dialog-backdrop"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
-      }}
-    >
+      }}>
       <section
         className="auth-dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="auth-title"
-      >
+        aria-labelledby="auth-title">
         <button
           className="icon-button dialog-close"
           type="button"
           aria-label="Close sign-in dialog"
-          onClick={onClose}
-        >
+          onClick={onClose}>
           <X size={20} />
         </button>
         <span className="eyebrow">WELCOME TO HOME MAINTAIN</span>
@@ -134,7 +131,9 @@ export default function AuthDialog({
             Password
             <input
               type="password"
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
               required
               minLength={8}
               maxLength={72}
@@ -164,12 +163,13 @@ export default function AuthDialog({
         </form>
 
         <p className="auth-switch">
-          {mode === "login" ? "New to HomeMaintain?" : "Already have an account?"}{" "}
+          {mode === "login"
+            ? "New to HomeMaintain?"
+            : "Already have an account?"}{" "}
           <button
             type="button"
             className="text-button"
-            onClick={() => changeMode(mode === "login" ? "register" : "login")}
-          >
+            onClick={() => changeMode(mode === "login" ? "register" : "login")}>
             {mode === "login" ? "Create an account" : "Sign in"}
           </button>
         </p>

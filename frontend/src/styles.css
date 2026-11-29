@@ -469,10 +469,11 @@ p {
   transform: rotate(1.3deg);
 }
 
-.kitchen-art {
+.hero-art-image {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1.5;
+  object-fit: cover;
   border-radius: 19px;
 }
 
@@ -668,10 +669,8 @@ p {
 
 .service-art {
   position: relative;
-  display: grid;
   height: 154px;
   overflow: hidden;
-  place-items: center;
 }
 
 .service-art-guide {
@@ -686,62 +685,12 @@ p {
   background: #e2ece9;
 }
 
-.service-art-icon {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 78px;
-  height: 78px;
-  place-items: center;
-  color: var(--green);
-  background: rgb(255 254 250 / 90%);
-  border: 1px solid rgb(255 255 255 / 90%);
-  border-radius: 24px;
-  box-shadow: 0 12px 27px rgb(37 53 44 / 9%);
-}
-
-.service-art-tools .service-art-icon {
-  color: #896f42;
-}
-
-.art-hill {
+.service-art-image {
   position: absolute;
-  right: -20px;
-  bottom: -38px;
-  width: 200px;
-  height: 90px;
-  background: rgb(117 150 113 / 20%);
-  border-radius: 50% 50% 0 0;
-  transform: rotate(-8deg);
-}
-
-.art-hill-two {
-  right: auto;
-  bottom: -54px;
-  left: -35px;
-  width: 240px;
-  background: rgb(255 255 255 / 31%);
-  transform: rotate(9deg);
-}
-
-.art-spark {
-  position: absolute;
-  top: 32px;
-  left: 22%;
-  width: 8px;
-  height: 8px;
-  background: #fffefa;
-  border-radius: 50%;
-}
-
-.art-spark-two {
-  top: auto;
-  right: 23%;
-  bottom: 37px;
-  left: auto;
-  width: 5px;
-  height: 5px;
-  background: #d5bd85;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .service-card-content {
@@ -913,10 +862,11 @@ p {
   border-radius: 22px;
 }
 
-.repair-art {
+.about-art-image {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1.75;
+  object-fit: cover;
   border-radius: 15px;
 }
 
@@ -3043,16 +2993,6 @@ p {
 
   .service-art {
     min-height: 100%;
-  }
-
-  .service-art-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 18px;
-  }
-
-  .service-art-icon svg {
-    width: 27px;
   }
 
   .service-card-content {

@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -251,7 +257,9 @@ export default function TechnicianWorkspace({
     setNotice("");
     try {
       await apiRequest("/technicians/me/profile", token, { method: "DELETE" });
-      setNotice("Your technician profile is deactivated. Job history is retained.");
+      setNotice(
+        "Your technician profile is deactivated. Job history is retained.",
+      );
       refresh();
     } catch (requestError) {
       setError(errorMessage(requestError));
@@ -267,12 +275,19 @@ export default function TechnicianWorkspace({
     setError("");
     setNotice("");
     try {
-      await apiRequest(`/jobs/${encodeURIComponent(jobId)}/applications`, token, {
-        method: "POST",
-        body: { proposalMessage },
-      });
+      await apiRequest(
+        `/jobs/${encodeURIComponent(jobId)}/applications`,
+        token,
+        {
+          method: "POST",
+          body: { proposalMessage },
+        },
+      );
       const ids = getStoredIds(storageKey(user.id));
-      storeIds(storageKey(user.id), [jobId, ...ids.filter((id) => id !== jobId)]);
+      storeIds(storageKey(user.id), [
+        jobId,
+        ...ids.filter((id) => id !== jobId),
+      ]);
       setProposalMessage("");
       setExpandedJobId(null);
       setNotice("Your proposal was sent. The homeowner will review it.");
@@ -293,33 +308,51 @@ export default function TechnicianWorkspace({
         <div>
           <span className="eyebrow">TECHNICIAN WORKSPACE</span>
           <h2>Good work starts with a clear plan.</h2>
-          <p>Manage your profile, find relevant jobs, and keep up with visits.</p>
+          <p>
+            Manage your profile, find relevant jobs, and keep up with visits.
+          </p>
         </div>
         <button
           className="button button-outline button-small"
           type="button"
           onClick={refresh}
-          disabled={loading}
-        >
+          disabled={loading}>
           <RefreshCw size={15} className={loading ? "spin-icon" : ""} /> Refresh
         </button>
       </div>
 
-      {notice && <p className="feedback feedback-success" role="status">{notice}</p>}
-      {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+      {notice && (
+        <p className="feedback feedback-success" role="status">
+          {notice}
+        </p>
+      )}
+      {error && (
+        <p className="feedback feedback-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="technician-layout">
         <section className="profile-card">
           <div className="jobs-heading">
             <div>
               <span className="eyebrow">YOUR PROFILE</span>
-              <h3>{profileExists ? "Service profile" : "Set up your profile"}</h3>
+              <h3>
+                {profileExists ? "Service profile" : "Set up your profile"}
+              </h3>
             </div>
-            {profile?.active && <span className="profile-active-pill"><span /> Active</span>}
-            {profile && !profile.active && <span className="profile-inactive-pill">Inactive</span>}
+            {profile?.active && (
+              <span className="profile-active-pill">
+                <span /> Active
+              </span>
+            )}
+            {profile && !profile.active && (
+              <span className="profile-inactive-pill">Inactive</span>
+            )}
           </div>
           <p className="form-hint">
-            Homeowners can see your name, service description, and service areas.
+            Homeowners can see your name, service description, and service
+            areas.
           </p>
           <form className="form-stack profile-form" onSubmit={saveProfile}>
             <label>
@@ -369,7 +402,9 @@ export default function TechnicianWorkspace({
                           <input
                             type="checkbox"
                             checked={checked}
-                            onChange={() => toggleOfferingArea(service, governorate.id)}
+                            onChange={() =>
+                              toggleOfferingArea(service, governorate.id)
+                            }
                           />
                           {governorate.name}
                         </label>
@@ -379,8 +414,14 @@ export default function TechnicianWorkspace({
                 </div>
               ))}
             </fieldset>
-            <button className="button button-primary button-wide" disabled={saving}>
-              {saving ? "Saving…" : profile?.active ? "Save profile" : "Save and activate profile"}
+            <button
+              className="button button-primary button-wide"
+              disabled={saving}>
+              {saving
+                ? "Saving…"
+                : profile?.active
+                  ? "Save profile"
+                  : "Save and activate profile"}
               <ArrowRight size={17} />
             </button>
             {profile?.active && (
@@ -388,8 +429,7 @@ export default function TechnicianWorkspace({
                 className="button button-danger-quiet button-wide"
                 type="button"
                 onClick={deactivateProfile}
-                disabled={saving}
-              >
+                disabled={saving}>
                 Deactivate technician profile
               </button>
             )}
@@ -403,16 +443,23 @@ export default function TechnicianWorkspace({
                 <span className="eyebrow">OPEN JOBS</span>
                 <h3>Find a good match</h3>
               </div>
-              <span className="jobs-count">{offeredOpenJobs.length} matches</span>
+              <span className="jobs-count">
+                {offeredOpenJobs.length} matches
+              </span>
             </div>
             {!profile?.active ? (
               <div className="workspace-callout">
                 <ShieldAlert size={19} />
-                <span>Save and activate your profile to see jobs matching your services and areas.</span>
+                <span>
+                  Save and activate your profile to see jobs matching your
+                  services and areas.
+                </span>
               </div>
             ) : offeredOpenJobs.length === 0 ? (
               <div className="empty-workspace">
-                <span className="empty-icon"><BriefcaseBusiness size={22} /></span>
+                <span className="empty-icon">
+                  <BriefcaseBusiness size={22} />
+                </span>
                 <strong>No matching open jobs yet</strong>
                 <span>Check again later or update your service areas.</span>
               </div>
@@ -425,25 +472,34 @@ export default function TechnicianWorkspace({
                     <article className="job-card" key={job.id}>
                       <div className="job-card-top">
                         <div className="job-card-title">
-                          <span className="status-pill status-open"><span /> Open for proposals</span>
+                          <span className="status-pill status-open">
+                            <span /> Open for proposals
+                          </span>
                           <h4>{job.title}</h4>
                           <div className="job-meta">
-                            <span><MapPin size={14} /> {governorateName(job.location)}</span>
+                            <span>
+                              <MapPin size={14} />{" "}
+                              {governorateName(job.location)}
+                            </span>
                             <span>{job.service.name}</span>
-                            {job.reporter && <span>By {job.reporter.fullName}</span>}
+                            {job.reporter && (
+                              <span>By {job.reporter.fullName}</span>
+                            )}
                           </div>
                         </div>
                       </div>
                       <p className="job-description">{job.description}</p>
                       {alreadyApplied ? (
                         <div className="application-sent-note">
-                          <Check size={16} /> Proposal sent from this browser session.
+                          <Check size={16} /> Proposal sent from this browser
+                          session.
                         </div>
                       ) : isExpanded ? (
                         <form
                           className="application-compose"
-                          onSubmit={(event) => submitApplication(event, job.id)}
-                        >
+                          onSubmit={(event) =>
+                            submitApplication(event, job.id)
+                          }>
                           <label>
                             Your proposal
                             <textarea
@@ -453,22 +509,24 @@ export default function TechnicianWorkspace({
                               rows={3}
                               placeholder="Introduce yourself and explain how you can help."
                               value={proposalMessage}
-                              onChange={(event) => setProposalMessage(event.target.value)}
+                              onChange={(event) =>
+                                setProposalMessage(event.target.value)
+                              }
                             />
                           </label>
                           <div className="application-compose-actions">
                             <button
                               className="button button-outline button-small"
                               type="button"
-                              onClick={() => setExpandedJobId(null)}
-                            >
+                              onClick={() => setExpandedJobId(null)}>
                               Cancel
                             </button>
                             <button
                               className="button button-primary button-small"
-                              disabled={applyingTo === job.id}
-                            >
-                              {applyingTo === job.id ? "Sending…" : "Send proposal"}
+                              disabled={applyingTo === job.id}>
+                              {applyingTo === job.id
+                                ? "Sending…"
+                                : "Send proposal"}
                               <ArrowRight size={15} />
                             </button>
                           </div>
@@ -480,8 +538,7 @@ export default function TechnicianWorkspace({
                           onClick={() => {
                             setExpandedJobId(job.id);
                             setProposalMessage("");
-                          }}
-                        >
+                          }}>
                           Apply for this job <ArrowRight size={15} />
                         </button>
                       )}
@@ -498,16 +555,23 @@ export default function TechnicianWorkspace({
                 <span className="eyebrow">YOUR JOB ACTIVITY</span>
                 <h3>Assigned work and ratings</h3>
               </div>
-              <span className="jobs-count">{assignedOrCompletedJobs.length} jobs</span>
+              <span className="jobs-count">
+                {assignedOrCompletedJobs.length} jobs
+              </span>
             </div>
             <p className="form-hint">
-              Jobs you applied to in this browser are remembered here; accepted jobs include scheduling and completion actions.
+              Jobs you applied to in this browser are remembered here; accepted
+              jobs include scheduling and completion actions.
             </p>
             {trackedJobs.length === 0 ? (
               <div className="empty-workspace">
-                <span className="empty-icon"><UserRound size={22} /></span>
+                <span className="empty-icon">
+                  <UserRound size={22} />
+                </span>
                 <strong>No tracked job activity</strong>
-                <span>After applying, the job will appear here for status updates.</span>
+                <span>
+                  After applying, the job will appear here for status updates.
+                </span>
               </div>
             ) : (
               <div className="job-list">
@@ -515,14 +579,17 @@ export default function TechnicianWorkspace({
                   <article className="job-card tracked-job-card" key={job.id}>
                     {savedError ? (
                       <p className="feedback feedback-error">
-                        Job {job.id} is no longer available to this profile: {savedError}
+                        Job {job.id} is no longer available to this profile:{" "}
+                        {savedError}
                       </p>
                     ) : (
                       <>
                         <div className="job-card-top">
                           <div className="job-card-title">
-                            <span className={`status-pill status-${job.status}`}>
-                              <span /> {job.status === "assigned"
+                            <span
+                              className={`status-pill status-${job.status}`}>
+                              <span />{" "}
+                              {job.status === "assigned"
                                 ? "You’re assigned"
                                 : job.status === "completed"
                                   ? "Completed"
@@ -530,12 +597,16 @@ export default function TechnicianWorkspace({
                             </span>
                             <h4>{job.title}</h4>
                             <div className="job-meta">
-                              <span><MapPin size={14} /> {governorateName(job.location)}</span>
+                              <span>
+                                <MapPin size={14} />{" "}
+                                {governorateName(job.location)}
+                              </span>
                               <span>{job.service.name}</span>
                             </div>
                           </div>
                         </div>
-                        {job.status === "assigned" || job.status === "completed" ? (
+                        {job.status === "assigned" ||
+                        job.status === "completed" ? (
                           <JobActions
                             job={job}
                             role="technician"
@@ -557,12 +628,15 @@ export default function TechnicianWorkspace({
         </section>
       </div>
       <p className="workspace-note">
-        For safety, use the job details and agreed schedule to coordinate work. HomeMaintain is not an emergency service.
+        For safety, use the job details and agreed schedule to coordinate work.
+        HomeMaintain is not an emergency service.
       </p>
     </div>
   );
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "The request could not be completed.";
+  return error instanceof Error
+    ? error.message
+    : "The request could not be completed.";
 }

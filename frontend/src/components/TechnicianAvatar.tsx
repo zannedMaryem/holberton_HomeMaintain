@@ -29,7 +29,9 @@ export default function TechnicianAvatar({
   }
 
   return (
-    <span className={`technician-avatar ${className}`} aria-label={`${name} profile`}>
+    <span
+      className={`technician-avatar ${className}`}
+      aria-label={`${name} profile`}>
       {initials(name)}
     </span>
   );
