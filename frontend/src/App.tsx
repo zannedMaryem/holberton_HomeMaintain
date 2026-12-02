@@ -21,7 +21,7 @@ import AuthDialog from "./components/AuthDialog";
 import diyImage from "./images/DIY.jpg";
 import toolsImage from "./images/rentequipment.jpg";
 import technicianImage from "./images/hiretech.jpg";
-import washerRepairImage from "./images/technician-repairing-washer.jpeg";
+import washerRepairImage from "./images/male-plumber.jpg";
 import sinkRepairImage from "./images/fixsink.jpg";
 
 type AuthMode = "login" | "register";
