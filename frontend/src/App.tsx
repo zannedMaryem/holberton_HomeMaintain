@@ -450,7 +450,7 @@ function App() {
                 <img
                   className="hero-art-image"
                   src={washerRepairImage}
-                  alt="A technician repairing a washing machine"
+                  alt="A technician repairing sink"
                 />
               </div>
               <div className="repair-preview-card">
@@ -566,14 +566,48 @@ function App() {
               <span className="eyebrow">Why HomeMaintain</span>
               <h2>Home care should feel more manageable.</h2>
               <p>
-                A small repair can leave you with a lot of questions. HomeMaintain
-                brings useful information, trusted choices, and the next step
-                into one simple place.
+                HomeMaintain started from my experience seeing how stressful a
+                household repair can feel: not knowing what is wrong, whether to
+                tackle it safely, or who to call. I wanted to turn that uncertainty
+                into a clear, manageable plan. In 2026, I built this project as a
+                portfolio application to make useful repair options, local
+                professionals, and job details easier to find in one place.
               </p>
               <p>
-                You stay in control of the plan. We help make the options easier
-                to understand and act on.
+                It is an independent portfolio project developed by Maryem Zanned
+                through the{" "}
+                <a
+                  href="https://www.holbertonschool.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Holberton School
+                </a>
+                {" "}program.
               </p>
+              <div className="about-project-links" aria-label="Project links">
+                <a
+                  href="https://www.linkedin.com/in/maryem-zanned"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Maryem Zanned on LinkedIn <ArrowUpRight size={15} />
+                </a>
+                <a
+                  href="https://github.com/zannedMaryem"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Maryem Zanned on GitHub <ArrowUpRight size={15} />
+                </a>
+                <a
+                  href="https://github.com/zannedMaryem/holberton_HomeMaintain"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View the project repository <ArrowUpRight size={15} />
+                </a>
+              </div>
               <div className="about-principles">
                 <div><MessageCircle size={19} /><strong>Clear communication</strong></div>
                 <div><Check size={19} /><strong>Practical next steps</strong></div>
